@@ -15,347 +15,457 @@ st.set_page_config(
 )
 
 # ═══════════════════════════════════════════════════════════════════ #
-#  THEME STATE
+#  JARVIS THEME  —  always dark, Iron Man holographic palette
 # ═══════════════════════════════════════════════════════════════════ #
-if "dark_mode" not in st.session_state:
-    st.session_state.dark_mode = False
+# Force dark mode always (JARVIS is always dark)
+dark = True
+st.session_state.dark_mode = True
 
-dark = st.session_state.dark_mode
-
-# ── Token maps ───────────────────────────────────────────────────── #
 T = {
-    "app_bg":        "#0F1117" if dark else "#F4F6F9",
-    "sidebar_bg":    "#161B27" if dark else "#FFFFFF",
-    "sidebar_border":"#252D3D" if dark else "#E2E6ED",
-    "card_bg":       "#1A2235" if dark else "#FFFFFF",
-    "card_border":   "#252D3D" if dark else "#E2E6ED",
-    "divider":       "#252D3D" if dark else "#E2E6ED",
-    "text_primary":  "#F1F5F9" if dark else "#0F172A",
-    "text_secondary":"#94A3B8" if dark else "#475569",
-    "text_caption":  "#64748B" if dark else "#64748B",
-    "text_muted":    "#475569" if dark else "#94A3B8",
-    "ins_info_bg":   "#172554" if dark else "#EFF6FF",
-    "ins_info_text": "#BFDBFE" if dark else "#1E3A5F",
-    "ins_warn_bg":   "#451A03" if dark else "#FFFBEB",
-    "ins_warn_text": "#FDE68A" if dark else "#78350F",
-    "ins_ok_bg":     "#052E16" if dark else "#F0FDF4",
-    "ins_ok_text":   "#BBF7D0" if dark else "#14532D",
-    "filter_bg":     "#1A2235" if dark else "#FFFFFF",
-    "chart_bg":      "#1A2235" if dark else "#FFFFFF",
-    "chart_grid":    "#252D3D" if dark else "#F1F5F9",
-    "chart_line":    "#252D3D" if dark else "#E2E6ED",
-    "chart_text":    "#94A3B8" if dark else "#64748B",
-    "chart_title":   "#F1F5F9" if dark else "#0F172A",
-    "legend_bg":     "#1A2235" if dark else "#FFFFFF",
-    "tab_border":    "#252D3D" if dark else "#E2E6ED",
-    "tab_inactive":  "#64748B" if dark else "#64748B",
-    "metric_top":    "#3B82F6",
-    "scroll_thumb":  "#334155" if dark else "#CBD5E1",
-    "conc_text":     "#CBD5E1" if dark else "#1E293B",
-    "tag_bg":        "#1E3A5F" if dark else "#DBEAFE",
-    "tag_text":      "#93C5FD" if dark else "#1D4ED8",
-    # Table theming
-    "tbl_header_bg": "#0F172A" if dark else "#F1F5F9",
-    "tbl_header_fg": "#94A3B8" if dark else "#475569",
-    "tbl_row_bg":    "#1A2235" if dark else "#FFFFFF",
-    "tbl_row_alt":   "#1E2940" if dark else "#F8FAFC",
-    "tbl_row_fg":    "#E2E8F0" if dark else "#0F172A",
-    "tbl_border":    "#252D3D" if dark else "#E2E6ED",
-    # Toggle
-    "toggle_track":  "#1E3A5F" if dark else "#E2E8F0",
-    "toggle_thumb":  "#3B82F6" if dark else "#94A3B8",
-    "toggle_label":  "#94A3B8" if dark else "#475569",
+    "app_bg":        "#020B12",
+    "sidebar_bg":    "#030E18",
+    "sidebar_border":"#00D4FF33",
+    "card_bg":       "#041422",
+    "card_border":   "#00D4FF44",
+    "divider":       "#00D4FF22",
+    "text_primary":  "#E0F8FF",
+    "text_secondary":"#7DD8F0",
+    "text_caption":  "#4AACCC",
+    "text_muted":    "#2E7A99",
+    "ins_info_bg":   "#001E30",
+    "ins_info_text": "#7DD8F0",
+    "ins_warn_bg":   "#1A0A00",
+    "ins_warn_text": "#FF8C42",
+    "ins_ok_bg":     "#001A10",
+    "ins_ok_text":   "#00FF9F",
+    "chart_bg":      "#041422",
+    "chart_grid":    "rgba(0,212,255,0.07)",
+    "chart_line":    "rgba(0,212,255,0.20)",
+    "chart_text":    "#4AACCC",
+    "chart_title":   "#00D4FF",
+    "legend_bg":     "#041422",
+    "tab_border":    "#00D4FF33",
+    "tab_inactive":  "#2E7A99",
+    "metric_top":    "#00D4FF",
+    "scroll_thumb":  "#00D4FF44",
+    "conc_text":     "#7DD8F0",
+    "tag_bg":        "#001E30",
+    "tag_text":      "#00D4FF",
+    "tbl_header_bg": "#020B12",
+    "tbl_header_fg": "#00D4FF",
+    "tbl_row_bg":    "#041422",
+    "tbl_row_alt":   "#061B2E",
+    "tbl_row_fg":    "#7DD8F0",
+    "tbl_border":    "#00D4FF22",
+    "toggle_track":  "#001E30",
+    "toggle_thumb":  "#00D4FF",
+    "toggle_label":  "#4AACCC",
+    "filter_bg":     "#041422",
 }
 
-# ═══════════════════════════════════════════════════════════════════ #
-#  GLOBAL CSS
-# ═══════════════════════════════════════════════════════════════════ #
-st.markdown(f"""
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&display=swap');
+PALETTE = ["#00D4FF","#FF2020","#00FF9F","#FF8C42","#A855F7","#FFD700"]
+C = dict(blue="#00D4FF", green="#00FF9F", amber="#FF8C42",
+         violet="#A855F7", rose="#FF2020", cyan="#7DD8F0")
 
-html, body, [class*="css"] {{
-    font-family: 'Figtree', sans-serif;
+# ═══════════════════════════════════════════════════════════════════ #
+#  JARVIS GLOBAL CSS
+# ═══════════════════════════════════════════════════════════════════ #
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+/* ── Keyframes ── */
+@keyframes pulse-border {
+    0%, 100% { box-shadow: 0 0 6px #00D4FF44, inset 0 0 6px #00D4FF11; }
+    50%       { box-shadow: 0 0 18px #00D4FF88, inset 0 0 12px #00D4FF22; }
+}
+@keyframes flicker {
+    0%,19%,21%,23%,25%,54%,56%,100% { opacity: 1; }
+    20%,24%,55% { opacity: 0.6; }
+}
+@keyframes jarvis-fade {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes glow-pulse {
+    0%, 100% { text-shadow: 0 0 8px #00D4FFaa; }
+    50%       { text-shadow: 0 0 24px #00D4FFff, 0 0 48px #00D4FF66; }
+}
+@keyframes border-trace {
+    0%   { background-position: 0% 0%; }
+    100% { background-position: 200% 0%; }
+}
+
+@keyframes gradientShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+@keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(-14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes countUp {
+    from { opacity: 0; transform: scale(0.85); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+/* ── JARVIS Hero Banner ── */
+.jarvis-hero {
+    background: linear-gradient(135deg, #001E30, #00D4FF33, #020B12, #00D4FF11);
+    background-size: 300% 300%;
+    animation: gradientShift 6s ease infinite, pulse-border 3s ease-in-out infinite;
+    border: 1px solid #00D4FF44;
+    border-radius: 4px;
+    padding: 24px 28px 20px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+}
+.jarvis-hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at top right, #00D4FF22, transparent 60%);
+    pointer-events: none;
+}
+.jarvis-hero-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.6rem; font-weight: 800; color: #00D4FF;
+    letter-spacing: 2px; text-transform: uppercase;
+    text-shadow: 0 0 16px #00D4FFaa;
+    margin: 0 0 6px;
+    animation: fadeSlideIn 0.6s ease both;
+}
+.jarvis-hero-sub {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 14px; color: #7DD8F0;
+    margin: 0; animation: fadeSlideIn 0.6s 0.15s ease both;
+    letter-spacing: 0.05em;
+}
+
+/* ── KPI Delta Grid ── */
+.kpi-delta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin: 20px 0 28px;
+}
+
+/* ── Base ── */
+html, body, [class*="css"] {
+    font-family: 'Rajdhani', sans-serif !important;
     font-size: 14px;
     -webkit-font-smoothing: antialiased;
-}}
+    background: #020B12;
+    color: #E0F8FF;
+}
 
-/* ── Shell ── */
-.stApp {{ background: {T['app_bg']}; color: {T['text_primary']}; }}
+
+/* ── App shell ── */
+.stApp {
+    background: radial-gradient(ellipse at 20% 0%, #001E3044 0%, #020B12 60%) !important;
+    color: #E0F8FF !important;
+}
 
 /* ── Sidebar ── */
-[data-testid="stSidebar"] {{
-    background: {T['sidebar_bg']};
-    border-right: 1px solid {T['sidebar_border']};
-}}
-[data-testid="stSidebarNav"] {{ display: none; }}
+[data-testid="stSidebar"] {
+    background: #030E18 !important;
+    border-right: 1px solid #00D4FF33 !important;
+    box-shadow: 4px 0 24px #00D4FF0F;
+}
+[data-testid="stSidebarNav"] { display: none; }
 [data-testid="stSidebar"] label,
-[data-testid="stSidebar"] p {{
-    color: {T['text_secondary']} !important;
-    font-size: 12px;
-}}
+[data-testid="stSidebar"] p {
+    color: #4AACCC !important;
+    font-size: 12px !important;
+    font-family: 'Rajdhani', sans-serif !important;
+}
 
-/* ── Sidebar multiselect compact ── */
-[data-testid="stSidebar"] [data-baseweb="select"] > div {{
-    min-height: 32px !important;
-    font-size: 12px !important;
-    background: {T['card_bg']} !important;
-    border-color: {T['card_border']} !important;
-    color: {T['text_primary']} !important;
-}}
-[data-testid="stSidebar"] [data-baseweb="select"] span {{
-    font-size: 12px !important;
-    color: {T['text_primary']} !important;
-}}
-[data-testid="stSidebar"] .stMultiSelect label {{
-    font-size: 11px !important;
-    font-weight: 600 !important;
-    letter-spacing: 0.05em !important;
+/* ── Sidebar multiselect ── */
+[data-testid="stSidebar"] [data-baseweb="select"] > div {
+    min-height: 32px !important; font-size: 12px !important;
+    background: #041422 !important;
+    border-color: #00D4FF33 !important;
+    color: #E0F8FF !important;
+}
+[data-testid="stSidebar"] [data-baseweb="select"] span { color: #E0F8FF !important; }
+[data-testid="stSidebar"] .stMultiSelect label {
+    font-size: 10px !important; font-weight: 600 !important;
+    letter-spacing: 0.12em !important; text-transform: uppercase !important;
+    color: #2E7A99 !important; margin-bottom: 2px !important;
+}
+
+/* ── Headings ── */
+h1 {
+    font-family: 'Orbitron', sans-serif !important;
+    font-size: 1.6rem !important; font-weight: 700 !important;
+    color: #00D4FF !important; letter-spacing: 2px !important;
     text-transform: uppercase !important;
-    color: {T['text_muted']} !important;
-    margin-bottom: 2px !important;
-}}
-
-/* ── Headings — bumped up ── */
-h1 {{
-    font-size: 1.65rem !important; font-weight: 700 !important;
-    color: {T['text_primary']} !important; letter-spacing: -0.5px !important;
+    text-shadow: 0 0 20px #00D4FFaa !important;
+    animation: glow-pulse 3s ease-in-out infinite !important;
     margin-bottom: 0 !important; line-height: 1.3 !important;
-}}
-h2 {{
-    font-size: 1.15rem !important; font-weight: 600 !important;
-    color: {T['text_primary']} !important; margin-top: 0 !important;
-}}
-h3 {{
-    font-size: 1.0rem !important; font-weight: 500 !important;
-    color: {T['text_secondary']} !important;
-}}
+}
+h2 {
+    font-family: 'Orbitron', sans-serif !important;
+    font-size: 1rem !important; font-weight: 600 !important;
+    color: #7DD8F0 !important; letter-spacing: 1.5px !important;
+    text-transform: uppercase !important; margin-top: 0 !important;
+}
+h3 {
+    font-family: 'Rajdhani', sans-serif !important;
+    font-size: 0.95rem !important; font-weight: 500 !important;
+    color: #4AACCC !important;
+}
 
 /* ── Caption ── */
-[data-testid="stCaptionContainer"] p {{
-    color: {T['text_caption']} !important; font-size: 12.5px;
-}}
+[data-testid="stCaptionContainer"] p {
+    color: #2E7A99 !important; font-size: 12px;
+    font-family: 'Rajdhani', sans-serif !important;
+    letter-spacing: 0.05em;
+}
 
-/* ── Paragraph / markdown text ── */
-[data-testid="stMarkdownContainer"] p {{
-    color: {T['text_secondary']};
-}}
+/* ── Paragraph ── */
+[data-testid="stMarkdownContainer"] p { color: #7DD8F0; }
 
-/* ── KPI cards ── */
-[data-testid="stMetric"] {{
-    background: {T['card_bg']};
-    border: 1px solid {T['card_border']};
-    border-top: 3px solid {T['metric_top']};
-    border-radius: 8px;
-    padding: 16px 20px 12px;
-}}
-[data-testid="stMetricLabel"] p {{
-    font-size: 11px !important; font-weight: 600 !important;
-    color: {T['text_muted']} !important; letter-spacing: 0.08em;
-    text-transform: uppercase;
-}}
-[data-testid="stMetricValue"] {{
-    font-size: 1.7rem !important; font-weight: 700 !important;
-    color: {T['text_primary']} !important;
+/* ── KPI metric cards ── */
+[data-testid="stMetric"] {
+    background: linear-gradient(135deg, #041422, #061B2E) !important;
+    border: 1px solid #00D4FF44 !important;
+    border-top: 2px solid #00D4FF !important;
+    border-radius: 4px !important;
+    padding: 16px 20px 12px !important;
+    animation: pulse-border 3s ease-in-out infinite !important;
+    position: relative !important;
+}
+[data-testid="stMetric"]::after {
+    content: "";
+    position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, #00D4FF66, transparent);
+}
+[data-testid="stMetricLabel"] p {
+    font-family: 'Orbitron', sans-serif !important;
+    font-size: 9px !important; font-weight: 600 !important;
+    color: #2E7A99 !important; letter-spacing: 0.15em !important;
+    text-transform: uppercase !important;
+}
+[data-testid="stMetricValue"] {
+    font-family: 'Orbitron', sans-serif !important;
+    font-size: 1.6rem !important; font-weight: 700 !important;
+    color: #00D4FF !important;
+    text-shadow: 0 0 12px #00D4FF88 !important;
     font-variant-numeric: tabular-nums !important;
-}}
+}
 
 /* ── Divider ── */
-hr {{ border-color: {T['divider']} !important; margin: 1rem 0 !important; }}
+hr { border-color: #00D4FF22 !important; margin: 1rem 0 !important; }
 
 /* ── Insight blocks ── */
-.ins-info {{
-    background: {T['ins_info_bg']}; border-left: 4px solid #3B82F6;
-    border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 12px 0;
-    font-size: 13px; color: {T['ins_info_text']}; line-height: 1.65;
-}}
-.ins-warn {{
-    background: {T['ins_warn_bg']}; border-left: 4px solid #D97706;
-    border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 12px 0;
-    font-size: 13px; color: {T['ins_warn_text']}; line-height: 1.65;
-}}
-.ins-ok {{
-    background: {T['ins_ok_bg']}; border-left: 4px solid #16A34A;
-    border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 12px 0;
-    font-size: 13px; color: {T['ins_ok_text']}; line-height: 1.65;
-}}
+.ins-info {
+    background: #001E30; border-left: 3px solid #00D4FF;
+    border-radius: 0 4px 4px 0; padding: 14px 18px; margin: 12px 0;
+    font-size: 13px; color: #7DD8F0; line-height: 1.65;
+    box-shadow: 0 0 12px #00D4FF11;
+    font-family: 'Rajdhani', sans-serif;
+}
+.ins-warn {
+    background: #1A0A00; border-left: 3px solid #FF8C42;
+    border-radius: 0 4px 4px 0; padding: 14px 18px; margin: 12px 0;
+    font-size: 13px; color: #FF8C42; line-height: 1.65;
+    box-shadow: 0 0 12px #FF8C4211;
+    font-family: 'Rajdhani', sans-serif;
+}
+.ins-ok {
+    background: #001A10; border-left: 3px solid #00FF9F;
+    border-radius: 0 4px 4px 0; padding: 14px 18px; margin: 12px 0;
+    font-size: 13px; color: #00FF9F; line-height: 1.65;
+    box-shadow: 0 0 12px #00FF9F11;
+    font-family: 'Rajdhani', sans-serif;
+}
 
 /* ── Section label ── */
-.section-label {{
-    font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em;
-    text-transform: uppercase; color: {T['text_muted']}; margin-bottom: 8px;
-}}
+.section-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; color: #2E7A99; margin-bottom: 8px;
+}
 
-/* ── Chart card wrapper ── */
-.chart-card {{
-    background: {T['card_bg']};
-    border: 1px solid {T['card_border']};
-    border-radius: 8px; padding: 4px 8px 0;
-}}
+/* ── Chart card ── */
+.chart-card {
+    background: #041422;
+    border: 1px solid #00D4FF33;
+    border-radius: 4px; padding: 4px 8px 0;
+    box-shadow: 0 0 16px #00D4FF0A;
+    transition: box-shadow 0.3s;
+}
+.chart-card:hover { box-shadow: 0 0 28px #00D4FF22; }
 
 /* ── Tabs ── */
-.stTabs [data-baseweb="tab-list"] {{
+.stTabs [data-baseweb="tab-list"] {
     gap: 0; background: transparent;
-    border-bottom: 2px solid {T['tab_border']}; padding: 0;
-}}
-.stTabs [data-baseweb="tab"] {{
-    font-size: 12.5px; font-weight: 500;
-    color: {T['tab_inactive']}; padding: 8px 20px;
+    border-bottom: 1px solid #00D4FF33; padding: 0;
+}
+.stTabs [data-baseweb="tab"] {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px; font-weight: 500; letter-spacing: 0.1em;
+    color: #2E7A99; padding: 10px 22px;
     border-bottom: 2px solid transparent;
-    background: transparent; border-radius: 0; margin-bottom: -2px;
-}}
-.stTabs [aria-selected="true"] {{
-    color: #3B82F6 !important;
-    border-bottom: 2px solid #3B82F6 !important;
-    background: transparent !important; font-weight: 600 !important;
-}}
+    background: transparent; border-radius: 0; margin-bottom: -1px;
+    text-transform: uppercase;
+}
+.stTabs [aria-selected="true"] {
+    color: #00D4FF !important;
+    border-bottom: 2px solid #00D4FF !important;
+    background: transparent !important;
+    text-shadow: 0 0 10px #00D4FF88 !important;
+}
 
-/* ── Dataframe / Table theming ── */
-[data-testid="stDataFrame"] {{
-    border: 1px solid {T['tbl_border']};
-    border-radius: 8px; overflow: hidden;
-}}
-[data-testid="stDataFrame"] thead tr th {{
-    background: {T['tbl_header_bg']} !important;
-    color: {T['tbl_header_fg']} !important;
-    font-size: 11px !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.07em !important;
-    text-transform: uppercase !important;
-    border-bottom: 1px solid {T['tbl_border']} !important;
-    padding: 8px 12px !important;
-}}
-[data-testid="stDataFrame"] tbody tr td {{
-    background: {T['tbl_row_bg']} !important;
-    color: {T['tbl_row_fg']} !important;
-    font-size: 13px !important;
-    border-bottom: 1px solid {T['tbl_border']} !important;
-    padding: 7px 12px !important;
-}}
-[data-testid="stDataFrame"] tbody tr:nth-child(even) td {{
-    background: {T['tbl_row_alt']} !important;
-}}
-/* Streamlit uses canvas for dataframes — force iframe bg */
-[data-testid="stDataFrame"] iframe {{
-    background: {T['tbl_row_bg']} !important;
-    color-scheme: {"dark" if dark else "light"} !important;
-}}
-/* Arrow table (newer Streamlit) */
-.stDataFrame [data-testid="column-header-cell"] {{
-    background: {T['tbl_header_bg']} !important;
-    color: {T['tbl_header_fg']} !important;
-}}
-.stDataFrame [data-testid="cell"] {{
-    background: {T['tbl_row_bg']} !important;
-    color: {T['tbl_row_fg']} !important;
-}}
+/* ── Dataframe ── */
+[data-testid="stDataFrame"] {
+    border: 1px solid #00D4FF22; border-radius: 4px; overflow: hidden;
+}
+[data-testid="stDataFrame"] thead tr th {
+    background: #020B12 !important; color: #00D4FF !important;
+    font-family: 'Orbitron', sans-serif !important;
+    font-size: 9px !important; font-weight: 700 !important;
+    letter-spacing: 0.12em !important; text-transform: uppercase !important;
+    border-bottom: 1px solid #00D4FF33 !important; padding: 8px 12px !important;
+}
+[data-testid="stDataFrame"] tbody tr td {
+    background: #041422 !important; color: #7DD8F0 !important;
+    font-size: 12px !important; font-family: 'Rajdhani', sans-serif !important;
+    border-bottom: 1px solid #00D4FF11 !important; padding: 7px 12px !important;
+}
+[data-testid="stDataFrame"] tbody tr:nth-child(even) td {
+    background: #061B2E !important;
+}
+[data-testid="stDataFrame"] iframe { background: #041422 !important; color-scheme: dark !important; }
+.stDataFrame [data-testid="column-header-cell"] { background: #020B12 !important; color: #00D4FF !important; }
+.stDataFrame [data-testid="cell"] { background: #041422 !important; color: #7DD8F0 !important; }
 
-/* ── Multiselect tags ── */
-[data-baseweb="tag"] {{
-    background: {T['tag_bg']} !important;
-    color: {T['tag_text']} !important; border-radius: 4px !important;
-}}
+/* ── Tags ── */
+[data-baseweb="tag"] { background: #001E30 !important; color: #00D4FF !important; border-radius: 2px !important; }
 
-/* ── Multiselect input bg (main area) ── */
-[data-baseweb="select"] > div {{
-    background: {T['card_bg']} !important;
-    border-color: {T['card_border']} !important;
-    color: {T['text_primary']} !important;
-}}
+/* ── Select inputs ── */
+[data-baseweb="select"] > div {
+    background: #041422 !important; border-color: #00D4FF33 !important; color: #E0F8FF !important;
+}
 
 /* ── Alert ── */
-.stAlert {{ border-radius: 8px; font-size: 13px; border: none !important; }}
+.stAlert { border-radius: 4px; font-size: 13px; border: none !important; }
 
-/* ── Theme toggle pill ── */
-.theme-pill-wrap {{
-    display: flex; align-items: center; justify-content: space-between;
-    background: {T['toggle_track']};
-    border-radius: 24px; padding: 6px 14px;
-    margin: 4px 0 16px;
-    border: 1px solid {T['card_border']};
-    cursor: pointer;
-}}
-.theme-pill-icon {{
-    font-size: 15px; line-height: 1;
-}}
-.theme-pill-label {{
-    font-size: 12px; font-weight: 600;
-    color: {T['toggle_label']};
-    letter-spacing: 0.03em;
-}}
-.theme-pill-dot {{
-    width: 20px; height: 20px; border-radius: 50%;
-    background: {T['toggle_thumb']};
-    box-shadow: 0 1px 4px rgba(0,0,0,0.3);
-}}
+/* ── Buttons ── */
+.stButton > button {
+    background: linear-gradient(135deg, #001E30, #041422) !important;
+    border: 1px solid #00D4FF55 !important;
+    color: #00D4FF !important;
+    font-family: 'Orbitron', sans-serif !important;
+    font-size: 10px !important; letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+    border-radius: 3px !important;
+    box-shadow: 0 0 10px #00D4FF22 !important;
+    transition: all 0.2s !important;
+}
+.stButton > button:hover {
+    background: #00D4FF22 !important;
+    box-shadow: 0 0 20px #00D4FF55 !important;
+    border-color: #00D4FF !important;
+}
 
 /* ── Scrollbar ── */
-::-webkit-scrollbar {{ width: 5px; height: 5px; }}
-::-webkit-scrollbar-thumb {{
-    background: {T['scroll_thumb']}; border-radius: 4px;
-}}
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: #020B12; }
+::-webkit-scrollbar-thumb { background: #00D4FF44; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #00D4FF88; }
 
-/* ── Sidebar project title ── */
-.sidebar-project-title {{
-    font-size: 15px;
-    font-weight: 700;
-    color: {T['text_primary']};
-    letter-spacing: -0.3px;
-    line-height: 1.3;
+/* ── Sidebar brand ── */
+.sidebar-project-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px; font-weight: 700;
+    color: #00D4FF; letter-spacing: 1px; line-height: 1.3;
     margin: 0 0 2px;
-}}
-.sidebar-project-sub {{
-    font-size: 10px;
-    font-weight: 600;
-    color: {T['text_muted']};
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-}}
+    text-shadow: 0 0 12px #00D4FF88;
+    animation: glow-pulse 3s ease-in-out infinite;
+}
+.sidebar-project-sub {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 8px; font-weight: 600;
+    color: #2E7A99; letter-spacing: 0.2em; text-transform: uppercase;
+}
 
-/* ── Sidebar nav radio ── */
-[data-testid="stSidebar"] [role="radiogroup"] label {{
-    border-radius: 6px !important;
-    padding: 6px 10px !important;
-    margin-bottom: 2px !important;
-    transition: background 0.15s;
-}}
-[data-testid="stSidebar"] [role="radiogroup"] label:hover {{
-    background: {T['card_bg']} !important;
-}}
+/* ── Sidebar nav ── */
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    border-radius: 2px !important; padding: 6px 10px !important;
+    margin-bottom: 2px !important; transition: all 0.2s;
+    font-family: 'Rajdhani', sans-serif !important;
+    font-size: 13px !important; letter-spacing: 0.05em;
+    color: #4AACCC !important;
+}
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+    background: #00D4FF11 !important;
+    box-shadow: inset 2px 0 0 #00D4FF !important;
+}
 
-/* ── Record count badge ── */
-.records-badge {{
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    background: {T['card_bg']};
-    border: 1px solid {T['card_border']};
-    border-radius: 20px;
-    padding: 4px 10px;
-    font-size: 11px;
-    color: {T['text_muted']};
-    margin-top: 8px;
-}}
-.records-badge b {{
-    color: {T['text_secondary']};
-    font-weight: 600;
-}}
+/* ── Records badge ── */
+.records-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: #041422; border: 1px solid #00D4FF33;
+    border-radius: 2px; padding: 4px 10px;
+    font-size: 10px; color: #2E7A99; margin-top: 8px;
+    font-family: 'Orbitron', sans-serif; letter-spacing: 0.08em;
+}
+.records-badge b { color: #00D4FF; font-weight: 600; }
+
+/* ── chart-card-animated (Comparative page) ── */
+.chart-card-animated {
+    background: #041422; border: 1px solid #00D4FF33;
+    border-radius: 4px; padding: 4px 8px 0;
+    box-shadow: 0 0 16px #00D4FF0A;
+    animation: jarvis-fade 0.5s ease both;
+    transition: box-shadow 0.3s;
+}
+.chart-card-animated:hover { box-shadow: 0 0 28px #00D4FF22; }
+
+/* ── kpi-delta cards (Comparative page) ── */
+.kpi-delta-card {
+    background: linear-gradient(135deg, #041422, #061B2E) !important;
+    border: 1px solid #00D4FF44 !important;
+    border-radius: 4px !important;
+    animation: pulse-border 3s ease-in-out infinite !important;
+}
+.kpi-delta-card:hover { box-shadow: 0 0 24px #00D4FF33 !important; transform: translateY(-2px) !important; }
+.kpi-delta-card.blue::after  { background: #00D4FF !important; }
+.kpi-delta-card.green::after { background: #00FF9F !important; }
+.kpi-delta-card.amber::after { background: #FF8C42 !important; }
+.kpi-delta-card.violet::after{ background: #A855F7 !important; }
+.kpi-label {
+    font-family: 'Orbitron', sans-serif !important;
+    font-size: 8px !important; letter-spacing: 0.18em !important;
+    color: #2E7A99 !important;
+}
+.kpi-val {
+    font-family: 'Orbitron', sans-serif !important;
+    color: #00D4FF !important;
+    text-shadow: 0 0 10px #00D4FF88 !important;
+}
+.kpi-sub { font-family: 'Rajdhani', sans-serif !important; color: #4AACCC !important; }
+.section-divider-label {
+    font-family: 'Orbitron', sans-serif !important;
+    font-size: 8px !important; letter-spacing: 0.18em !important;
+    color: #2E7A99 !important;
+}
+.section-divider-line { background: #00D4FF22 !important; }
 </style>
 """, unsafe_allow_html=True)
 
-# ═══════════════════════════════════════════════════════════════════ #
-#  CHART THEME FACTORY
-# ═══════════════════════════════════════════════════════════════════ #
-PALETTE = ["#3B82F6", "#22C55E", "#F59E0B", "#A855F7", "#F43F5E", "#06B6D4"]
-C = dict(blue="#3B82F6", green="#22C55E", amber="#F59E0B",
-         violet="#A855F7", rose="#F43F5E", cyan="#06B6D4")
+
+# (old theme block removed — JARVIS theme defined above)
 
 def apply_theme(fig, height=340):
     bg = T["chart_bg"]
     fig.update_layout(
         paper_bgcolor=bg, plot_bgcolor=bg,
-        font=dict(family="Figtree", color=T["chart_text"], size=12),
-        title_font=dict(family="Figtree", size=14, color=T["chart_title"]),
+        font=dict(family="Rajdhani", color=T["chart_text"], size=12),
+        title_font=dict(family="Orbitron", size=13, color=T["chart_title"]),
         title_x=0,
         xaxis=dict(
             showgrid=False, linecolor=T["chart_line"],
@@ -382,8 +492,8 @@ def apply_theme(fig, height=340):
     # apply it selectively to avoid "Invalid property" errors.
     _CLIPONAXIS_TYPES = (
         go.Bar, go.Scatter, go.Scattergl, go.Scatter3d,
-        go.Box, go.Histogram, go.Histogram2d,
-    )
+        go.Histogram, go.Histogram2d,
+    )  # NOTE: go.Box and go.Violin intentionally excluded — they don't support cliponaxis
     for trace in fig.data:
         if isinstance(trace, _CLIPONAXIS_TYPES):
             trace.cliponaxis = False
@@ -391,7 +501,7 @@ def apply_theme(fig, height=340):
 
 def chart_card(col, fig, height=340):
     col.markdown(f'<div class="chart-card">', unsafe_allow_html=True)
-    col.plotly_chart(apply_theme(fig, height), use_container_width=True)
+    col.plotly_chart(apply_theme(fig, height), width="stretch")
     col.markdown('</div>', unsafe_allow_html=True)
 
 def insight(text, kind="info"):
@@ -526,16 +636,6 @@ with st.sidebar:
 
         st.markdown(f"<hr style='margin:14px 0;border-color:{T['divider']};'>", unsafe_allow_html=True)
 
-    # ── Theme toggle — pill style ────────────────────────────────── #
-    icon  = "🌙" if not dark else "☀️"
-    label = "Dark Mode" if not dark else "Light Mode"
-    if st.button(
-        f"{icon}  {label}",
-        use_container_width=True,
-        key="theme_toggle_btn",
-    ):
-        st.session_state.dark_mode = not st.session_state.dark_mode
-        st.rerun()
 
     # ── Record count ─────────────────────────────────────────────── #
     st.markdown(
@@ -567,8 +667,12 @@ def apply_filters(df: pd.DataFrame) -> pd.DataFrame:
 # ╚═══════════════════════════════════════════════════════════════════╝
 if page == "Overview":
 
-    st.title("Overview")
-    st.caption("Executive summary of workforce productivity across all work modes.")
+    st.markdown("""
+    <div class="jarvis-hero">
+        <div class="jarvis-hero-title"> Overview</div>
+        <div class="jarvis-hero-sub">Executive summary of workforce productivity across all work modes.</div>
+    </div>
+    """, unsafe_allow_html=True)
     spacer(8)
 
     df = apply_filters(df_full)
@@ -651,8 +755,12 @@ if page == "Overview":
 # ╚═══════════════════════════════════════════════════════════════════╝
 elif page == "Descriptive":
 
-    st.title("Descriptive Analysis")
-    st.caption("Statistical breakdown of productivity metrics across segments and departments.")
+    st.markdown("""
+    <div class="jarvis-hero">
+        <div class="jarvis-hero-title"> Descriptive Analysis</div>
+        <div class="jarvis-hero-sub">Statistical breakdown of productivity metrics across segments and departments.</div>
+    </div>
+    """, unsafe_allow_html=True)
     spacer(8)
 
     df = apply_filters(df_full)
@@ -665,7 +773,7 @@ elif page == "Descriptive":
         Avg_Utilization=("utilization_rate", "mean"),
     ).round(3)
     wm.rename(columns={"Avg_Efficiency": "Avg Efficiency", "Avg_Utilization": "Avg Utilization"}, inplace=True)
-    st.dataframe(wm, use_container_width=True, hide_index=True)
+    st.dataframe(wm, width="stretch", hide_index=True)
     spacer(12)
 
     section("▪  Efficiency & Utilization by Work Mode")
@@ -723,7 +831,7 @@ elif page == "Descriptive":
         chart_card(cd, fig4)
 
         spacer(8)
-        st.dataframe(dept, use_container_width=True, hide_index=True)
+        st.dataframe(dept, width="stretch", hide_index=True)
         spacer(8)
 
         top_dept = dept.iloc[0]
@@ -743,8 +851,12 @@ elif page == "Descriptive":
 # ╚═══════════════════════════════════════════════════════════════════╝
 elif page == "Trend":
 
-    st.title("Trend Analysis")
-    st.caption("Month-over-month productivity patterns and directional signals.")
+    st.markdown("""
+    <div class="jarvis-hero">
+        <div class="jarvis-hero-title"> Trend Analysis</div>
+        <div class="jarvis-hero-sub">Month-over-month productivity patterns and directional signals.</div>
+    </div>
+    """, unsafe_allow_html=True)
     spacer(8)
 
     df = apply_filters(df_full)
@@ -773,7 +885,7 @@ elif page == "Trend":
                    title="Monthly Average Efficiency — by Work Mode",
                    labels={"month": "Month", "Efficiency": "Avg Efficiency", "work_mode": "Work Mode"})
     fig1.update_traces(line_width=2, marker_size=6)
-    st.plotly_chart(apply_theme(fig1, height=360), use_container_width=True)
+    st.plotly_chart(apply_theme(fig1, height=360), width="stretch")
 
     spacer(8)
     section("▪  Utilization Trend by Work Mode")
@@ -782,7 +894,7 @@ elif page == "Trend":
                    title="Monthly Average Utilization Rate — by Work Mode",
                    labels={"month": "Month", "Utilization": "Avg Utilization", "work_mode": "Work Mode"})
     fig2.update_traces(line_width=2, marker_size=6)
-    st.plotly_chart(apply_theme(fig2, height=360), use_container_width=True)
+    st.plotly_chart(apply_theme(fig2, height=360), width="stretch")
 
     spacer(8)
     ca, cb = st.columns(2, gap="medium")
@@ -841,9 +953,13 @@ elif page == "Trend":
 # ╚═══════════════════════════════════════════════════════════════════╝
 elif page == "Comparative":
 
-    st.title("Comparative Analysis")
-    st.caption("Direct performance comparison across work modes with distributional context.")
-    spacer(8)
+    # ── Animated hero banner ────────────────────────────────────────── #
+    st.markdown("""
+    <div class="jarvis-hero">
+        <div class="jarvis-hero-title"> Comparative Analysis</div>
+        <div class="jarvis-hero-sub">Direct performance comparison across work modes with distributional context.</div>
+    </div>
+    """, unsafe_allow_html=True)
 
     df = apply_filters(df_full)
 
@@ -855,17 +971,108 @@ elif page == "Comparative":
     ).round(3)
     mode_color = {r["work_mode"]: PALETTE[i % len(PALETTE)] for i, r in wm_comp.iterrows()}
 
-    section("▪  Efficiency vs Utilization — Side-by-Side")
+    # ── Animated KPI delta cards ─────────────────────────────────── #
+    best_mode  = wm_comp.sort_values("Efficiency", ascending=False).iloc[0]
+    worst_mode = wm_comp.sort_values("Efficiency").iloc[0]
+    eff_gap    = best_mode["Efficiency"] - worst_mode["Efficiency"]
+    eff_std_df = df.groupby("work_mode")["efficiency"].std().reset_index()
+    eff_std_df.rename(columns={"efficiency": "eff_std"}, inplace=True)
+    most_cons  = eff_std_df.sort_values("eff_std").iloc[0]
+
+    colors = ["blue", "green", "amber", "violet"]
+    cards_html = '<div class="kpi-delta-grid">'
+    kpi_items = [
+        ("Top Work Mode",     best_mode["work_mode"],        f"Efficiency: {best_mode['Efficiency']:.3f}",  "blue"),
+        ("Efficiency Gap",    f"{eff_gap:.3f} pts",          f"{best_mode['work_mode']} vs {worst_mode['work_mode']}", "green"),
+        ("Most Consistent",   most_cons["work_mode"],        f"σ = {most_cons['eff_std']:.3f}",             "amber"),
+        ("Avg Utilization",   f"{wm_comp['Utilization'].mean():.3f}", "Across all modes",                   "violet"),
+    ]
+    for label, val, sub, color in kpi_items:
+        cards_html += f"""
+        <div class="kpi-delta-card {color}">
+            <div class="kpi-label">{label}</div>
+            <div class="kpi-val">{val}</div>
+            <div class="kpi-sub">{sub}</div>
+        </div>"""
+    cards_html += "</div>"
+    st.markdown(cards_html, unsafe_allow_html=True)
+
+    # ── Section divider helper ───────────────────────────────────── #
+    def sdiv(label):
+        st.markdown(f"""
+        <div class="section-divider">
+            <div class="section-divider-line"></div>
+            <div class="section-divider-label">{label}</div>
+            <div class="section-divider-line"></div>
+        </div>""", unsafe_allow_html=True)
+
+    def achart(col, fig, height=340):
+        col.markdown('<div class="chart-card-animated">', unsafe_allow_html=True)
+        col.plotly_chart(apply_theme(fig, height), width="stretch")
+        col.markdown('</div>', unsafe_allow_html=True)
+
+    # ── 1. Grouped bar comparison ────────────────────────────────── #
+    sdiv("▸  Efficiency vs Utilization — Side-by-Side")
     fig1 = px.bar(wm_comp, x="work_mode", y=["Efficiency", "Utilization"],
                   barmode="group", color_discrete_sequence=[C["blue"], C["green"]],
                   text_auto=".2f",
                   title="Grouped Comparison — Efficiency & Utilization by Work Mode",
                   labels={"work_mode": "Work Mode", "value": "Score", "variable": "Metric"})
     fig1.update_traces(marker_line_width=0, textfont_size=11)
-    st.plotly_chart(apply_theme(fig1, height=360), use_container_width=True)
+    st.markdown('<div class="chart-card-animated">', unsafe_allow_html=True)
+    st.plotly_chart(apply_theme(fig1, height=360), width="stretch")
+    st.markdown('</div>', unsafe_allow_html=True)
 
     spacer(8)
-    section("▪  Score Distribution & Variability")
+
+    # ── 2. Radar / spider chart ──────────────────────────────────── #
+    sdiv("▸  Multi-Metric Radar — Work Mode Fingerprint")
+    radar_metrics = ["Efficiency", "Utilization"]
+    # Add completion_time if available (normalised 0-1)
+    if "completion_time" in df.columns:
+        ct_agg = df.groupby("work_mode")["completion_time"].mean().reset_index()
+        ct_max = ct_agg["completion_time"].max()
+        ct_agg["CT_norm"] = (1 - ct_agg["completion_time"] / ct_max).round(3)
+        wm_comp = wm_comp.merge(ct_agg[["work_mode", "CT_norm"]], on="work_mode", how="left")
+        radar_metrics.append("CT_norm")
+
+    fig_radar = go.Figure()
+    for i, row in wm_comp.iterrows():
+        vals = [row[m] for m in radar_metrics]
+        vals += [vals[0]]  # close the loop
+        cats  = radar_metrics + [radar_metrics[0]]
+        fig_radar.add_trace(go.Scatterpolar(
+            r=vals, theta=cats, fill="toself",
+            name=row["work_mode"],
+            line=dict(color=PALETTE[i % len(PALETTE)], width=2),
+            fillcolor=PALETTE[i % len(PALETTE)].replace("#", "rgba(") + ",0.15)" if False else PALETTE[i % len(PALETTE)],
+            opacity=0.75,
+        ))
+    fig_radar.update_layout(
+        polar=dict(
+            bgcolor=T["chart_bg"],
+            radialaxis=dict(visible=True, range=[0, 1], tickfont=dict(size=9, color=T["chart_text"]),
+                            gridcolor=T["chart_grid"], linecolor=T["chart_line"]),
+            angularaxis=dict(tickfont=dict(size=11, color=T["chart_text"]), linecolor=T["chart_line"]),
+        ),
+        showlegend=True,
+        legend=dict(font=dict(size=11, color=T["chart_text"]), bgcolor=T["legend_bg"],
+                    bordercolor=T["chart_line"], borderwidth=1,
+                    orientation="h", yanchor="top", y=-0.08, xanchor="center", x=0.5),
+        paper_bgcolor=T["chart_bg"], plot_bgcolor=T["chart_bg"],
+        font=dict(family="Figtree", color=T["chart_text"]),
+        title=dict(text="Radar — Normalised Metric Fingerprint per Work Mode",
+                   font=dict(size=14, color=T["chart_title"], family="Figtree"), x=0),
+        margin=dict(t=56, b=60, l=40, r=40), height=400,
+    )
+    st.markdown('<div class="chart-card-animated">', unsafe_allow_html=True)
+    st.plotly_chart(fig_radar, width="stretch")
+    st.markdown('</div>', unsafe_allow_html=True)
+
+    spacer(8)
+
+    # ── 3. Box plots ─────────────────────────────────────────────── #
+    sdiv("▸  Score Distribution & Variability")
     ca, cb = st.columns(2, gap="medium")
 
     fig2 = px.box(df, x="work_mode", y="efficiency",
@@ -875,7 +1082,7 @@ elif page == "Comparative":
                   points="outliers")
     fig2.update_layout(showlegend=False)
     fig2.update_traces(marker_size=3)
-    chart_card(ca, fig2)
+    achart(ca, fig2)
 
     fig3 = px.box(df, x="work_mode", y="utilization_rate",
                   color="work_mode", color_discrete_map=mode_color,
@@ -884,34 +1091,95 @@ elif page == "Comparative":
                   points="outliers")
     fig3.update_layout(showlegend=False)
     fig3.update_traces(marker_size=3)
-    chart_card(cb, fig3)
+    achart(cb, fig3)
 
     spacer(8)
-    section("▪  Efficiency Density by Work Mode")
+
+    # ── 4. Violin plot (BUG FIX: skip cliponaxis via direct layout call) ── #
+    sdiv("▸  Efficiency Density by Work Mode")
+
     fig4 = px.violin(df, x="work_mode", y="efficiency",
                      color="work_mode", color_discrete_map=mode_color, box=True,
                      title="Efficiency Violin Plot — Spread, Median & Density",
                      labels={"work_mode": "Work Mode", "efficiency": "Efficiency"})
-    fig4.update_layout(showlegend=False)
-    st.plotly_chart(apply_theme(fig4, height=380), use_container_width=True)
+    fig4.update_layout(
+        showlegend=False,
+        paper_bgcolor=T["chart_bg"], plot_bgcolor=T["chart_bg"],
+        font=dict(family="Figtree", color=T["chart_text"], size=12),
+        title_font=dict(family="Figtree", size=14, color=T["chart_title"]),
+        title_x=0,
+        xaxis=dict(showgrid=False, linecolor=T["chart_line"],
+                   tickfont=dict(size=11, color=T["chart_text"])),
+        yaxis=dict(gridcolor=T["chart_grid"], linecolor=T["chart_line"],
+                   tickfont=dict(size=11, color=T["chart_text"])),
+        legend=dict(bgcolor=T["legend_bg"], bordercolor=T["chart_line"], borderwidth=1,
+                    font=dict(size=11, color=T["chart_text"])),
+        margin=dict(t=56, b=60, l=12, r=24),
+        height=400,
+    )
+    # NOTE: Do NOT call apply_theme() on violin — it sets cliponaxis on
+    # Violin traces which is an invalid property and crashes older Plotly.
+    st.markdown('<div class="chart-card-animated">', unsafe_allow_html=True)
+    st.plotly_chart(fig4, width="stretch")
+    st.markdown('</div>', unsafe_allow_html=True)
 
     spacer(8)
-    section("▪  Statistical Summary")
+
+    # ── 5. Correlation heatmap ───────────────────────────────────── #
+    if "department" in df.columns:
+        sdiv("▸  Efficiency Heatmap — Department × Work Mode")
+        heatmap_df = df.pivot_table(
+            index="department", columns="work_mode",
+            values="efficiency", aggfunc="mean"
+        ).round(3)
+        fig5 = px.imshow(
+            heatmap_df,
+            color_continuous_scale=["#1E3A5F", "#3B82F6", "#22C55E"] if dark else ["#DBEAFE", "#3B82F6", "#064E3B"],
+            text_auto=".2f",
+            title="Avg Efficiency Heatmap — Department × Work Mode",
+            labels={"x": "Work Mode", "y": "Department", "color": "Avg Efficiency"},
+            aspect="auto",
+        )
+        fig5.update_traces(textfont_size=10)
+        fig5.update_layout(
+            paper_bgcolor=T["chart_bg"], plot_bgcolor=T["chart_bg"],
+            font=dict(family="Figtree", color=T["chart_text"], size=11),
+            title_font=dict(family="Figtree", size=14, color=T["chart_title"]),
+            title_x=0, margin=dict(t=56, b=40, l=120, r=24),
+            height=max(340, len(heatmap_df) * 28 + 100),
+            coloraxis_colorbar=dict(tickfont=dict(size=10, color=T["chart_text"])),
+            xaxis=dict(tickfont=dict(size=11, color=T["chart_text"])),
+            yaxis=dict(tickfont=dict(size=10, color=T["chart_text"])),
+        )
+        st.markdown('<div class="chart-card-animated">', unsafe_allow_html=True)
+        st.plotly_chart(fig5, width="stretch")
+        st.markdown('</div>', unsafe_allow_html=True)
+        spacer(8)
+
+    # ── 6. Statistical summary (BUG FIX: rename % columns) ──────── #
+    sdiv("▸  Statistical Summary")
     stat_tbl = df.groupby("work_mode")["efficiency"].describe().round(3).reset_index()
-    st.dataframe(stat_tbl, use_container_width=True, hide_index=True)
+    # Rename percent columns — '%' in column names breaks some Streamlit/Arrow versions
+    stat_tbl.rename(columns={
+        "25%": "Q1 (25%)", "50%": "Median (50%)", "75%": "Q3 (75%)"
+    }, inplace=True)
+    st.dataframe(stat_tbl, width="stretch", hide_index=True)
 
     spacer(8)
+
+    # ── 7. Insights (BUG FIX: use renamed eff_std column) ───────── #
     best  = wm_comp.sort_values("Efficiency", ascending=False).iloc[0]
     worst = wm_comp.sort_values("Efficiency").iloc[0]
-    eff_std = df.groupby("work_mode")["efficiency"].std().reset_index()
-    most_consistent = eff_std.sort_values("efficiency").iloc[0]
+    eff_std_safe = df.groupby("work_mode")["efficiency"].std().reset_index()
+    eff_std_safe.rename(columns={"efficiency": "eff_std"}, inplace=True)
+    most_consistent = eff_std_safe.sort_values("eff_std").iloc[0]
 
     insight(
         f"◆  <b>Performance Difference:</b> <b>{best['work_mode']}</b> outperforms "
         f"<b>{worst['work_mode']}</b> by <b>{best['Efficiency'] - worst['Efficiency']:.3f}</b> points. "
         f"<br><br>"
         f"◆  <b>Consistency:</b> <b>{most_consistent['work_mode']}</b> shows the lowest variance "
-        f"(σ = {most_consistent['efficiency']:.3f}), indicating the most predictable performance profile. "
+        f"(σ = {most_consistent['eff_std']:.3f}), indicating the most predictable performance profile. "
         f"<br><br>"
         f"◆  <b>Business Implication:</b> Organisations seeking reliable output should prioritise "
         f"<b>{most_consistent['work_mode']}</b> while addressing structural factors limiting "
@@ -920,13 +1188,19 @@ elif page == "Comparative":
     )
 
 
+
+
 # ╔═══════════════════════════════════════════════════════════════════╗
 # ║  PAGE 5 — KPI DASHBOARD                                           ║
 # ╚═══════════════════════════════════════════════════════════════════╝
 elif page == "KPI":
 
-    st.title("KPI Dashboard")
-    st.caption("Employee-level performance ranking, top contributors, and risk identification.")
+    st.markdown("""
+    <div class="jarvis-hero">
+        <div class="jarvis-hero-title"> KPI Dashboard</div>
+        <div class="jarvis-hero-sub">Employee-level performance ranking, top contributors, and risk identification.</div>
+    </div>
+    """, unsafe_allow_html=True)
     spacer(8)
 
     df = apply_filters(df_full)
@@ -971,7 +1245,7 @@ elif page == "KPI":
     chart_card(cb, fig2)
 
     spacer(8)
-    st.dataframe(top10.reset_index(drop=True), use_container_width=True, hide_index=True)
+    st.dataframe(top10.reset_index(drop=True), width="stretch", hide_index=True)
     st.markdown("---")
 
     section("▪  At-Risk Employees")
@@ -997,7 +1271,7 @@ elif page == "KPI":
     chart_card(cd, fig4)
 
     spacer(8)
-    st.dataframe(risk10.reset_index(drop=True), use_container_width=True, hide_index=True)
+    st.dataframe(risk10.reset_index(drop=True), width="stretch", hide_index=True)
     spacer(8)
 
     section("▪  Performance Quadrant Map")
@@ -1022,7 +1296,7 @@ elif page == "KPI":
     )
     fig5.add_hline(y=eff_med,  line_dash="dash", line_color=T["text_muted"], line_width=1)
     fig5.add_vline(x=util_med, line_dash="dash", line_color=T["text_muted"], line_width=1)
-    st.plotly_chart(apply_theme(fig5, height=420), use_container_width=True)
+    st.plotly_chart(apply_theme(fig5, height=420), width="stretch")
 
     spacer(8)
     insight(
@@ -1040,8 +1314,12 @@ elif page == "KPI":
 # ╚═══════════════════════════════════════════════════════════════════╝
 elif page == "Conclusion":
 
-    st.title("Conclusion")
-    st.caption("Final findings based on the complete, unfiltered dataset.")
+    st.markdown("""
+    <div class="jarvis-hero">
+        <div class="jarvis-hero-title"> Conclusion</div>
+        <div class="jarvis-hero-sub">Final findings based on the complete, unfiltered dataset.</div>
+    </div>
+    """, unsafe_allow_html=True)
     spacer(8)
 
     df    = df_full
@@ -1071,10 +1349,10 @@ elif page == "Conclusion":
                   title="Efficiency & Utilization — Full Dataset Comparison",
                   labels={"work_mode": "Work Mode", "value": "Score", "variable": "Metric"})
     fig1.update_traces(marker_line_width=0, textfont_size=11)
-    st.plotly_chart(apply_theme(fig1, height=360), use_container_width=True)
+    st.plotly_chart(apply_theme(fig1, height=360), width="stretch")
 
     spacer(8)
-    st.dataframe(final, use_container_width=True, hide_index=True)
+    st.dataframe(final, width="stretch", hide_index=True)
     st.markdown("---")
 
     ca, cb = st.columns(2, gap="large")
